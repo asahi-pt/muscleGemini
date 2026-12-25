@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>柔道整復師 国試対策 筋・靭帯4択クイズ</title>
+<style>
+:root{
+  --bg:#f3f6fa;--card:#ffffff;--ink:#1c2738;--muted:#5a697e;
+  --line:#d9e2ec;--accent:#1b5e9c;--accent-bg:#e8f1fa;
+  --ok:#1f7a4c;--ok-bg:#e7f6ee;--ng:#b9382c;--ng-bg:#fdeceb;
+  --warn:#9a6400;--warn-bg:#fff5de;--radius:14px;
+}
+[data-theme="dark"]{
+  --bg:#121821;--card:#1b2432;--ink:#e8eef6;--muted:#9aa9bd;
+  --line:#2e3c50;--accent:#5ca3ea;--accent-bg:#1e3148;
+  --ok:#4fc084;--ok-bg:#183326;--ng:#f0786c;--ng-bg:#3c201e;
+  --warn:#f0bc4d;--warn-bg:#382c14;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.55;min-height:100vh;
+}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 48px}
+header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:14px;flex-wrap:wrap;
+}
+.brand h1{font-size:1.18rem;font-weight:800;letter-spacing:.01em}
+.brand p{font-size:.78rem;color:var(--muted)}
+.hdr-btns{display:flex;gap:8px;align-items:center}
+.icon-btn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:6px 11px;border-radius:10px;font-size:.82rem;cursor:pointer;font-weight:600;
+}
+nav.tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px;
+}
+.tab{
+  border:1px solid var(--line);background:var(--card);color:var(--muted);
+  padding:10px 6px;border-radius:11px;font-size:.82rem;font-weight:700;cursor:pointer;
+  transition:.15s;
+}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.03);
+}
+h2{font-size:1rem;font-weight:800;margin-bottom:10px}
+.sub{font-size:.83rem;color:var(--muted);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{
+  border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+  padding:8px 13px;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer;
+}
+.chip.sel{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat{
+  background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 8px;text-align:center;
+}
+.stat b{display:block;font-size:1.25rem;color:var(--accent)}
+.stat.ng-box b{color:var(--ng)}
+.stat span{font-size:.73rem;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+select,input[type="text"],textarea{
+  font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:9px;padding:8px 10px;width:100%;
+}
+.btn{
+  border:none;border-radius:11px;padding:12px 18px;font-size:.95rem;font-weight:800;
+  cursor:pointer;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-danger{background:var(--ng);color:#fff}
+.btn-ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn-block{width:100%}
+.q-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.badge{
+  font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:var(--accent-bg);color:var(--accent);
+}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.ng{background:var(--ng-bg);color:var(--ng)}
+.prog-bar{height:7px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.prog-fill{height:100%;background:var(--accent);transition:width .25s}
+.q-text{font-size:1.08rem;font-weight:800;margin-bottom:14px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{
+  text-align:left;width:100%;padding:12px 14px;border-radius:11px;
+  border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+  font-size:.93rem;font-weight:600;cursor:pointer;line-height:1.45;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .num{
+  flex-shrink:0;width:24px;height:24px;border-radius:7px;background:var(--card);
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:800;
+}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--ng-bg);border-color:var(--ng);color:var(--ng)}
+.opt:disabled{cursor:default}
+.exp{
+  margin-top:14px;padding:13px 14px;border-radius:11px;background:var(--bg);
+  border-left:4px solid var(--accent);font-size:.88rem;white-space:pre-line;
+}
+.exp.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+.exp.ng{border-left-color:var(--ng);background:var(--ng-bg)}
+.exp strong{display:block;font-size:.95rem;margin-bottom:4px}
+.res-score{text-align:center;padding:12px 0}
+.res-score .big{font-size:2.4rem;font-weight:900;color:var(--accent)}
+.miss-item{border-top:1px solid var(--line);padding:10px 0;font-size:.86rem}
+.ref-item{
+  border-bottom:1px solid var(--line);padding:10px 0;font-size:.86rem;
+}
+.ref-item b{font-size:.95rem;color:var(--accent)}
+.mask{
+  display:inline-block;background:var(--ng-bg);color:transparent;
+  border-radius:5px;padding:0 5px;cursor:pointer;user-select:none;
+}
+.mask.show{background:transparent;color:var(--ink)}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:.8rem;font-weight:700;margin-bottom:4px;color:var(--muted)}
+.msg{padding:9px 12px;border-radius:9px;font-size:.84rem;margin-top:8px;display:none}
+.msg.ok{display:block;background:var(--ok-bg);color:var(--ok)}
+.msg.ng{display:block;background:var(--ng-bg);color:var(--ng)}
+.hidden{display:none!important}
+.hint{font-size:.76rem;color:var(--muted);margin-top:6px}
+@media(max-width:600px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  nav.tabs{grid-template-columns:repeat(2,1fr)}
+  .q-text{font-size:1rem}
+  .opt{font-size:.89rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>柔道整復師 国試対策 筋・靭帯クイズ</h1>
+      <p>起始・停止／支配神経／作用グループ／主要靭帯</p>
+    </div>
+    <div class="hdr-btns">
+      <button class="icon-btn" id="themeBtn" title="配色切替">ダーク</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="home">ホーム・出題設定</button>
+    <button class="tab" data-tab="quiz">演習中</button>
+    <button class="tab" data-tab="ref">暗記一覧（赤シート）</button>
+    <button class="tab" data-tab="manage">問題を追加・管理</button>
+  </nav>
+
+  <!-- HOME -->
+  <section id="tab-home">
+    <div class="card">
+      <div class="stats-grid">
+        <div class="stat"><b id="st-total">0</b><span>収録問題数</span></div>
+        <div class="stat"><b id="st-answered">0</b><span>累計解答数</span></div>
+        <div class="stat"><b id="st-acc">-</b><span>累計正答率</span></div>
+        <div class="stat ng-box"><b id="st-wrong">0</b><span>要復習（誤答）</span></div>
+      </div>
+
+      <h2>1. ジャンルを選ぶ</h2>
+      <div class="chips" id="genreChips">
+        <button class="chip sel" data-g="all">すべて</button>
+        <button class="chip" data-g="g1">Ⅰ 上肢の筋</button>
+        <button class="chip" data-g="g2">Ⅱ 下肢・体幹の筋</button>
+        <button class="chip" data-g="g3">Ⅲ 靭帯</button>
+      </div>
+
+      <h2>2. 出題タイプで絞り込む</h2>
+      <div class="chips" id="catChips">
+        <button class="chip sel" data-c="all">すべて</button>
+        <button class="chip" data-c="起始・停止">起始・停止／付着部</button>
+        <button class="chip" data-c="支配神経">支配神経</button>
+        <button class="chip" data-c="作用グループ">作用／緊張・制動</button>
+        <button class="chip" data-c="国試トラップ">国試ひっかけ</button>
+      </div>
+
+      <h2>3. 出題数と設定</h2>
+      <div class="row">
+        <div style="min-width:140px;flex:1">
+          <select id="qCount">
+            <option value="10">10問</option>
+            <option value="20" selected>20問</option>
+            <option value="30">30問</option>
+            <option value="50">50問</option>
+            <option value="all">該当する全問</option>
+          </select>
+        </div>
+        <label style="font-size:.86rem;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="checkbox" id="optShuffle" checked> 問題・選択肢をシャッフル
+        </label>
+        <label style="font-size:.86rem;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="checkbox" id="optClearOnOk" checked> 復習で正解したら誤答から外す
+        </label>
+      </div>
+      <div class="sub" id="matchInfo"></div>
+
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-primary" style="flex:2;min-width:180px" id="startBtn">クイズを開始する</button>
+        <button class="btn btn-danger" style="flex:1;min-width:160px" id="reviewBtn">誤答だけ復習 (0)</button>
+      </div>
+      <div class="hint">※ PCではキーボードの <b>1〜4</b> で回答、<b>Enter</b> で次の問題へ進めます。</div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="tab-quiz" class="hidden">
+    <div id="quizBody" class="card">
+      <div class="q-meta">
+        <span class="badge" id="qGenre"></span>
+        <span class="badge warn" id="qCat"></span>
+        <span class="badge ng hidden" id="qModeBadge">誤答復習</span>
+        <span style="margin-left:auto;font-size:.82rem;font-weight:700;color:var(--muted)" id="qCounter"></span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <div class="q-text" id="qText"></div>
+      <div class="opts" id="optsWrap"></div>
+      <div class="exp hidden" id="expBox"></div>
+      <div class="row" style="margin-top:14px;margin-bottom:0">
+        <button class="btn btn-ghost" id="quitBtn">中断してホームへ</button>
+        <button class="btn btn-primary" style="margin-left:auto" id="nextBtn" disabled>次の問題へ →</button>
+      </div>
+    </div>
+
+    <div id="resultBody" class="card hidden">
+      <div class="res-score">
+        <div class="sub" id="resSub">お疲れさまでした！</div>
+        <div class="big" id="resPct">0%</div>
+        <div id="resDetail" style="font-weight:700;margin-top:4px"></div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-primary" style="flex:1" id="retryBtn">同じ条件でもう一度</button>
+        <button class="btn btn-danger" style="flex:1" id="retryMissBtn">今回の誤答だけ解き直す</button>
+        <button class="btn btn-ghost" id="backHomeBtn">ホームへ</button>
+      </div>
+      <h2 style="margin-top:18px">今回間違えた問題一覧</h2>
+      <div id="missList"></div>
+    </div>
+  </section>
+
+  <!-- REFERENCE -->
+  <section id="tab-ref" class="hidden">
+    <div class="card">
+      <h2>暗記一覧（赤シートモード）</h2>
+      <div class="row">
+        <select id="refGenre" style="flex:1;min-width:160px">
+          <option value="g1">Ⅰ 上肢の筋</option>
+          <option value="g2">Ⅱ 下肢・体幹の筋</option>
+          <option value="g3">Ⅲ 靭帯</option>
+        </select>
+        <input type="text" id="refSearch" placeholder="筋名・神経・骨名で検索…" style="flex:2;min-width:180px">
+        <button class="btn btn-ghost" id="maskToggle" style="padding:8px 12px;font-size:.82rem">解答を隠す: OFF</button>
+      </div>
+      <div class="hint">「解答を隠す」をONにすると、赤いマスクをタップした項目だけ確認できます。</div>
+      <div id="refList" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- MANAGE -->
+  <section id="tab-manage" class="hidden">
+    <div class="card">
+      <h2>フォームから1問ずつ追加</h2>
+      <div class="row">
+        <div class="field" style="flex:1;min-width:140px">
+          <label>ジャンル</label>
+          <select id="addG">
+            <option value="g1">Ⅰ 上肢の筋</option>
+            <option value="g2">Ⅱ 下肢・体幹の筋</option>
+            <option value="g3">Ⅲ 靭帯</option>
+          </select>
+        </div>
+        <div class="field" style="flex:1;min-width:140px">
+          <label>タイプ</label>
+          <select id="addC">
+            <option value="起始・停止">起始・停止／付着部</option>
+            <option value="支配神経">支配神経</option>
+            <option value="作用グループ">作用／緊張・制動</option>
+            <option value="国試トラップ">国試ひっかけ</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>問題文</label><input type="text" id="addQ" placeholder="例：〇〇筋の停止として正しいのはどれか。"></div>
+      <div class="row">
+        <div class="field" style="flex:1;min-width:200px"><label>選択肢 1</label><input type="text" id="addO0"></div>
+        <div class="field" style="flex:1;min-width:200px"><label>選択肢 2</label><input type="text" id="addO1"></div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1;min-width:200px"><label>選択肢 3</label><input type="text" id="addO2"></div>
+        <div class="field" style="flex:1;min-width:200px"><label>選択肢 4</label><input type="text" id="addO3"></div>
+      </div>
+      <div class="row">
+        <div class="field" style="width:140px">
+          <label>正解の番号</label>
+          <select id="addA"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option></select>
+        </div>
+        <div class="field" style="flex:1;min-width:200px"><label>解説</label><input type="text" id="addE" placeholder="正解の理由や他選択肢の間違い理由"></div>
+      </div>
+      <button class="btn btn-primary" id="addOneBtn">この問題を追加する</button>
+      <div class="msg" id="addMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>JSONで一括追加（あとで問題を増やすときに便利）</h2>
+      <p class="sub">配列形式のJSONを貼り付けて追加できます。例：<code>[{"g":"g1","c":"作用グループ","q":"問題文","o":["A","B","C","D"],"a":0,"e":"解説"}]</code>（aは0始まり: 0=選択肢1）</p>
+      <textarea id="bulkJson" rows="5" placeholder='[{"g":"g3","c":"国試トラップ","q":"...","o":["...","...","...","..."],"a":1,"e":"..."}]'></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn btn-primary" id="bulkAddBtn">JSONを一括追加</button>
+        <button class="btn btn-ghost" id="exportBtn">カスタム問題をJSON書き出し</button>
+        <button class="btn btn-ghost" id="resetStatsBtn">成績・誤答リストをリセット</button>
+      </div>
+      <div class="msg" id="bulkMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>追加済みのカスタム問題（<span id="customCnt">0</span>問）</h2>
+      <div id="customList" class="sub">まだ追加された問題はありません。</div>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+
+/* ===== ジャンルⅠ: 上肢の筋 [サブ群, 筋名, 起始, 停止, 支配神経, 作用, 補足] ===== */
+const M1 = [
+  ["sg","鎖骨下筋","第1肋骨（肋軟骨境界部）","鎖骨下面（外側半）","鎖骨下筋神経","鎖骨を下内方に引く（胸鎖関節の保護）","腕神経叢上神経幹からの枝で支配"],
+  ["sg","小胸筋","第3〜5肋骨（第2〜5肋骨とする成書あり）","肩甲骨の烏口突起","内側胸筋神経（および外側胸筋神経）","肩甲骨の前方引き出し・下制・下方回旋","筋下を腋窩動脈・腕神経叢が通過"],
+  ["sg","前鋸筋","第1〜8（9）肋骨外面","肩甲骨の内側縁（特に下角）","長胸神経","肩甲骨の外転・上方回旋","麻痺すると翼状肩甲を呈する"],
+  ["sg","僧帽筋（上部）","外後頭隆起・項靱帯","鎖骨外側1/3","副神経（および頸神経叢の筋枝）","肩甲骨の挙上・上方回旋","肩すくめ動作の主働筋"],
+  ["sg","僧帽筋（中部）","第7頸椎〜第3胸椎棘突起","肩峰・肩甲棘","副神経（および頸神経叢の筋枝）","肩甲骨の内転","肩甲骨を脊柱へ寄せる"],
+  ["sg","僧帽筋（下部）","第4〜12胸椎棘突起","肩甲棘内側部","副神経（および頸神経叢の筋枝）","肩甲骨の下制・内転・上方回旋","上部線維と協働し上方回旋を担う"],
+  ["sg","肩甲挙筋","第1〜4頸椎横突起","肩甲骨の上角（〜内側縁上部）","肩甲背神経（および頸神経叢の枝）","肩甲骨の挙上・下方回旋","菱形筋と同じ肩甲背神経支配"],
+  ["sg","菱形筋（大・小）","第6頸椎〜第4胸椎棘突起（小:C6〜7／大:T1〜4）","肩甲骨の内側縁（肩甲棘より下方中心）","肩甲背神経","肩甲骨の内転・挙上・下方回旋","前鋸筋（上方回旋）と拮抗的に働く"],
+
+  ["sh","三角筋","鎖骨外側1/3・肩峰・肩甲棘","上腕骨の三角筋粗面","腋窩神経","肩関節の外転（前部:屈曲・内旋／後部:伸展・外旋）","肩関節筋枝は外側上腕皮神経と並走"],
+  ["sh","棘上筋","肩甲骨の棘上窩","上腕骨大結節（上面）","肩甲上神経","肩関節の外転（初動）","回旋筋腱板の一つ。肩峰下インピンジメント好発"],
+  ["sh","棘下筋","肩甲骨の棘下窩","上腕骨大結節（後面・中面）","肩甲上神経","肩関節の外旋","回旋筋腱板の一つ"],
+  ["sh","小円筋","肩甲骨の外側縁（上部）","上腕骨大結節（後面下部）","腋窩神経","肩関節の外旋","回旋筋腱板の一つ。外側腋窩隙の上縁付近"],
+  ["sh","肩甲下筋","肩甲骨の肩甲下窩","上腕骨小結節","肩甲下神経","肩関節の内旋","回旋筋腱板で唯一前面に付着"],
+  ["sh","大胸筋","鎖骨内側半・胸骨前面・第1〜6肋軟骨・腹直筋鞘前葉","上腕骨大結節稜","内側・外側胸筋神経","肩関節の水平内転・内転・内旋（鎖骨部:屈曲）","停止腱はねじれて大結節稜に付着"],
+  ["sh","烏口腕筋","肩甲骨の烏口突起","上腕骨内側面のほぼ中央","筋皮神経","肩関節の屈曲・内転","筋皮神経が筋腹を貫通する"],
+  ["sh","広背筋","下位胸椎〜腰椎棘突起・仙骨後面・腸骨稜・第9〜12肋骨","上腕骨小結節稜","胸背神経","肩関節の伸展・内転・内旋","大円筋と同じく小結節稜に停止"],
+  ["sh","大円筋","肩甲骨の下角（外側縁下部）","上腕骨小結節稜","肩甲下神経","肩関節の伸展・内転・内旋","回旋筋腱板には含まれない"],
+
+  ["el","上腕二頭筋","長頭:関節上結節／短頭:烏口突起","橈骨粗面（および上腕二頭筋腱膜）","筋皮神経","肘関節屈曲・前腕回外（肩屈曲・外転補助）","短頭は烏口突起に付着"],
+  ["el","上腕筋","上腕骨前面（遠位1/2）","尺骨粗面（および鈎状突起）","筋皮神経（一部に橈骨神経枝）","肘関節の屈曲","前腕の回内・回外位に左右されず純粋に肘屈曲"],
+  ["el","上腕三頭筋","長頭:関節下結節／外側・内側頭:上腕骨後面","尺骨の肘頭","橈骨神経","肘関節の伸展（長頭:肩関節伸展・内転）","長頭は外側・内側腋窩隙を隔てる"],
+  ["el","肘筋","上腕骨の外側上顆","尺骨肘頭〜上部後面","橈骨神経","肘関節の伸展（補助）","上腕三頭筋の作用を補助"],
+  ["el","腕橈骨筋","上腕骨外側顆上稜","橈骨の茎状突起（基部）","橈骨神経","肘関節の屈曲（前腕中間位で最強）","前腕伸筋群（橈骨神経支配）ながら肘屈曲筋"],
+  ["el","円回内筋","上腕頭:内側上顆／尺骨頭:鈎状突起","橈骨外側面の中央","正中神経","前腕の回内・肘関節の屈曲補助","正中神経は上腕頭と尺骨頭の間を通過"],
+  ["el","方形回内筋","尺骨前面（遠位1/4）","橈骨前面（遠位1/4）","正中神経（前骨間神経）","前腕の回内","前骨間神経麻痺で回内筋力低下（肘屈曲位で顕著）"],
+  ["el","回外筋","上腕骨外側上顆・尺骨回外筋稜","橈骨上部の前面・外側面・後面","橈骨神経（深枝／後骨間神経）","前腕の回外","橈骨神経深枝（後骨間神経）が貫通する"],
+
+  ["wf","橈側手根屈筋","上腕骨内側上顆","第2（および第3）中手骨底（掌側）","正中神経","手関節の掌屈・橈屈","手根管の橈側（別区画）を通過"],
+  ["wf","長掌筋","上腕骨内側上顆","手掌腱膜","正中神経","手関節の掌屈・手掌腱膜の緊張","屈筋支帯の表層を通過（欠如例あり）"],
+  ["wf","尺側手根屈筋","上腕頭:内側上顆／尺骨頭:肘頭・尺骨後縁","豆状骨（有鈎骨・第5中手骨底）","尺骨神経","手関節の掌屈・尺屈","前腕浅層屈筋で唯一の尺骨神経支配"],
+  ["wf","浅指屈筋","内側上顆・尺骨鈎状突起・橈骨前面上部","第2〜5指の中節骨底","正中神経","PIP・MP関節および手関節の屈曲","停止手前で二股に分かれ深指屈筋腱を通す"],
+  ["wf","深指屈筋","尺骨前面（近位3/4）・前腕骨間膜","第2〜5指の末節骨底","橈側半（第2・3指）:正中神経（前骨間神経）／尺側半（第4・5指）:尺骨神経","DIP・PIP・MP関節および手関節の屈曲","二重神経支配の代表筋"],
+  ["wf","長母指屈筋","橈骨前面中部・前腕骨間膜","母指の末節骨底（掌側）","正中神経（前骨間神経）","母指IP・MP・CM関節の屈曲","前骨間神経麻痺でティアードロップサイン（OKサイン不可）"],
+
+  ["we","長橈側手根伸筋","上腕骨外側顆上稜","第2中手骨底（背側）","橈骨神経","手関節の背屈・橈屈","第2伸筋腱区画を通過"],
+  ["we","短橈側手根伸筋","上腕骨外側上顆","第3中手骨底（背側）","橈骨神経（深枝）","手関節の背屈・橈屈","上腕骨外側上顆炎（テニス肘）の主責任筋"],
+  ["we","尺側手根伸筋","上腕骨外側上顆・尺骨後縁","第5中手骨底（背側）","橈骨神経（後骨間神経）","手関節の背屈・尺屈","第6伸筋腱区画を通過"],
+  ["we","総指伸筋（指伸筋）","上腕骨外側上顆","第2〜5指の指背腱膜（中節骨・末節骨底）","橈骨神経（後骨間神経）","第2〜5指の伸展（特にMP）・手関節背屈補助","第4伸筋腱区画を通過"],
+  ["we","示指伸筋","尺骨後面下部・前腕骨間膜","示指の指背腱膜","橈骨神経（後骨間神経）","示指の独立伸展・手関節背屈補助","第4伸筋腱区画を通過"],
+  ["we","小指伸筋","上腕骨外側上顆","小指の指背腱膜","橈骨神経（後骨間神経）","小指の独立伸展・手関節背屈補助","第5伸筋腱区画を通過"],
+  ["we","長母指伸筋","尺骨後面中部・前腕骨間膜","母指の末節骨底（背側）","橈骨神経（後骨間神経）","母指IP・MP・CM関節の伸展","リスター結節を回りタバチエール尺側縁を形成"],
+  ["we","短母指伸筋","橈骨後面下部・前腕骨間膜","母指の基節骨底（背側）","橈骨神経（後骨間神経）","母指MP・CM関節の伸展","タバチエール橈側縁・ドケルバン病に関与"],
+  ["we","長母指外転筋","橈骨・尺骨後面・前腕骨間膜","第1中手骨底（橈側）","橈骨神経（後骨間神経）","母指CM関節の外転・手関節橈屈補助","第1伸筋腱区画で短母指伸筋腱と並走"],
+
+  ["hi","虫様筋","深指屈筋腱（第2〜5指の橈側）","第2〜5指の指背腱膜（橈側）","第1・2虫様筋:正中神経／第3・4虫様筋:尺骨神経","MP関節の屈曲・PIPおよびDIP関節の伸展","骨間筋と異なり腱に起始する"],
+  ["hi","掌側骨間筋","第2中手骨尺側・第4・5中手骨橈側（計3筋）","第2・4・5指の指背腱膜・基節骨底","尺骨神経（深枝）","第2・4・5指の内転（中指へ寄せる）・MP屈曲／IP伸展","中指には存在しない"],
+  ["hi","背側骨間筋","相対する中手骨側面（計4筋）","第2〜4指の指背腱膜・基節骨底","尺骨神経（深枝）","第2〜4指の外転（中指から離す）・MP屈曲／IP伸展","尺骨神経麻痺で第1背側骨間筋が著明に萎縮"],
+  ["hi","小指外転筋","豆状骨（尺側手根屈筋腱）","小指基節骨底（尺側）","尺骨神経（深枝）","小指の外転（MP関節）","小指球筋の最表層内側"],
+  ["hi","短小指屈筋","有鈎骨鈎・屈筋支帯","小指基節骨底（尺側）","尺骨神経（深枝）","小指MP関節の屈曲","小指球筋の一つ"],
+  ["hi","小指対立筋","有鈎骨鈎・屈筋支帯","第5中手骨（尺側縁）","尺骨神経（深枝）","小指の対立（第5中手骨の掌側・橈側移動）","小指球筋の最深層"],
+  ["hi","短掌筋","手掌腱膜の尺側縁","小指球の皮膚","尺骨神経（浅枝）","小指球の皮膚の緊張","皮筋であり尺骨神経浅枝が支配する唯一の筋"],
+  ["hi","短母指屈筋","浅頭:屈筋支帯・大菱形骨／深頭:小菱形骨・有頭骨","母指基節骨底（橈側種子骨を介す）","浅頭:正中神経／深頭:尺骨神経（深枝）","母指MP・CM関節の屈曲","浅頭と深頭で二重神経支配"],
+  ["hi","短母指外転筋","屈筋支帯・舟状骨結節・大菱形骨結節","母指基節骨底（橈側）","正中神経","母指の掌側外転","手根管症候群（猿手）で萎縮しやすい"],
+  ["hi","母指対立筋","屈筋支帯・大菱形骨結節","第1中手骨（橈側縁）","正中神経","母指の対立","母指球筋の中で骨幹（第1中手骨）に停止"],
+  ["hi","母指内転筋","斜頭:有頭骨・第2〜3中手骨底／横頭:第3中手骨前面","母指基節骨底（尺側種子骨を介す）","尺骨神経（深枝）","母指の内転","母指球筋ながら尺骨神経支配。フローマン徴候に関係"]
+];
+
+/* ===== ジャンルⅡ: 下肢・体幹の筋 [サブ群, 筋名, 起始, 停止, 支配神経, 作用, 補足] ===== */
+const M2 = [
+  ["hp","腸腰筋（大腰筋・腸骨筋）","大腰筋:T12〜L4椎体・肋骨突起／腸骨筋:腸骨窩","大腿骨の小転子","大腿神経（大腰筋は腰神経叢の筋枝も受ける）","股関節の屈曲・体幹前屈","筋裂孔を通過し小転子に停止"],
+  ["hp","縫工筋","上前腸骨棘（ASIS）","脛骨粗面内側（鵞足）","大腿神経","股関節屈曲・外転・外旋／膝関節屈曲・内旋","人体最長の筋。鵞足構成筋の一つ"],
+  ["hp","大腿直筋","下前腸骨棘（AIIS）・寛骨臼上縁","膝蓋骨（膝蓋靱帯を介し脛骨粗面）","大腿神経","股関節の屈曲・膝関節の伸展","大腿四頭筋で唯一の二関節筋"],
+  ["hp","恥骨筋","恥骨櫛（恥骨上枝）","大腿骨の恥骨筋線","大腿神経（一部に閉鎖神経の二重支配）","股関節の内転・屈曲","内転筋群だが主として大腿神経支配"],
+  ["hp","大腿筋膜張筋","上前腸骨棘（ASIS）・腸骨稜前部","腸脛靱帯を介し脛骨外側顆（ガーディー結節）","上殿神経","股関節屈曲・外転・内旋／腸脛靱帯の緊張","上殿神経支配"],
+  ["hp","大臀筋","腸骨翼後面（後殿筋線後方）・仙骨・尾骨・仙結節靱帯","大腿骨の臀筋粗面・腸脛靱帯","下殿神経","股関節の伸展・外旋","臀筋群で唯一の下殿神経支配"],
+  ["hp","中殿筋（中臀筋）","腸骨翼外面（前殿筋線〜後殿筋線）","大腿骨の大転子（外側面）","上殿神経","股関節の外転（前部:内旋／後部:外旋）","筋力低下でトレンデレンブルグ徴候"],
+  ["hp","小臀筋","腸骨翼外面（前殿筋線〜下殿筋線）","大腿骨の大転子（前面〜上縁）","上殿神経","股関節の外転・内旋","中臀筋の深層に存在"],
+  ["hp","薄筋","恥骨下枝・恥骨結合付近","脛骨粗面内側（鵞足）","閉鎖神経","股関節の内転・膝関節の屈曲・内旋","内転筋群で唯一の二関節筋・鵞足構成筋"],
+  ["hp","長内転筋","恥骨前面（恥骨結節の下方）","大腿骨粗線の内側唇（中央1/3）","閉鎖神経","股関節の内転・屈曲","大腿三角（スカルパ三角）の内側縁"],
+  ["hp","短内転筋","恥骨下枝","大腿骨粗線の内側唇（上部1/3）","閉鎖神経","股関節の内転・屈曲","長内転筋と大内転筋の間に位置"],
+  ["hp","大内転筋","恥骨下枝・坐骨枝・坐骨結節","大腿骨粗線内側唇・内転筋結節","閉鎖神経（前部）＋坐骨神経・脛骨神経部（後部）","股関節の内転（前部:屈曲／後部:伸展）","停止腱弓（内転筋腱裂孔）を大腿動静脈が貫く"],
+
+  ["hm","大腿二頭筋","長頭:坐骨結節／短頭:大腿骨粗線の外側唇","腓骨頭","長頭:脛骨神経／短頭:総腓骨神経","膝関節の屈曲・外旋（長頭:股関節伸展）","長頭と短頭で支配神経が異なる（超頻出）"],
+  ["hm","半腱様筋","坐骨結節","脛骨粗面内側（鵞足）","脛骨神経","股関節伸展・膝関節屈曲・内旋","鵞足構成筋（縫工筋・薄筋・半腱様筋）"],
+  ["hm","半膜様筋","坐骨結節","脛骨内側顆後内側（斜膝窩靱帯へ放散）","脛骨神経","股関節伸展・膝関節屈曲・内旋","鵞足には含まれない"],
+
+  ["er","梨状筋","仙骨前面（第2〜4仙椎外側部）","大腿骨の大転子上縁（頂部）","仙骨神経叢の枝","股関節の外旋","大坐骨孔を通過し下縁から坐骨神経が出る"],
+  ["er","内閉鎖筋","閉鎖孔内縁・閉鎖膜内面","大腿骨の転子窩","仙骨神経叢の枝","股関節の外旋","小坐骨孔を通過して転子窩へ停止"],
+  ["er","上双子筋","坐骨棘","内閉鎖筋腱を介し転子窩","仙骨神経叢の枝","股関節の外旋","内閉鎖筋腱の上縁に沿う"],
+  ["er","下双子筋","坐骨結節","内閉鎖筋腱を介し転子窩","仙骨神経叢の枝","股関節の外旋","内閉鎖筋腱の下縁に沿う"],
+  ["er","大腿方形筋","坐骨結節（外側面）","大腿骨の転子間稜","仙骨神経叢の枝","股関節の外旋","深層外旋六筋で唯一転子間稜に停止"],
+  ["er","外閉鎖筋","閉鎖孔外縁・閉鎖膜外面","大腿骨の転子窩","閉鎖神経","股関節の外旋","深層外旋六筋で唯一の閉鎖神経支配"],
+
+  ["la","前脛骨筋","脛骨外側面・下腿骨間膜","内側楔状骨・第1中足骨底","深腓骨神経","足関節の背屈・内反（回外）","深腓骨神経麻痺で下垂足"],
+  ["la","長母趾伸筋","腓骨内側面中央・下腿骨間膜","母趾の末節骨底（背側）","深腓骨神経","母趾の伸展・足関節背屈・内反","下腿前面（伸筋区画）の筋"],
+  ["la","長趾伸筋","脛骨外側顆・腓骨前面上部・下腿骨間膜","第2〜5趾の中節骨・末節骨底（背側）","深腓骨神経","第2〜5趾の伸展・足関節背屈・外反","下腿前面（伸筋区画）の筋"],
+  ["la","第三腓骨筋","腓骨内側面下部・下腿骨間膜","第5中足骨底（背側）","深腓骨神経","足関節の背屈・外反","長趾伸筋から分かれた深腓骨神経支配の筋"],
+  ["la","長腓骨筋","腓骨頭・腓骨外側面（近位2/3）","内側楔状骨・第1中足骨底（足底を横断）","浅腓骨神経","足関節の底屈・外反（回内）・横アーチ維持","外果後方を通過して足底へ回り込む"],
+  ["la","短腓骨筋","腓骨外側面（遠位2/3）","第5中足骨粗面（基部外側）","浅腓骨神経","足関節の底屈・外反（回内）","第5中足骨基部裂離骨折（下駄骨折）に関与"],
+
+  ["lp","腓腹筋","大腿骨内側上顆・外側上顆","踵骨隆起（アキレス腱）","脛骨神経","足関節の底屈・膝関節の屈曲","二関節筋。膝伸展位で緊張増大"],
+  ["lp","ヒラメ筋","腓骨頭・腓骨後面・脛骨ヒラメ筋線","踵骨隆起（アキレス腱）","脛骨神経","足関節の底屈","単関節筋。膝屈曲位での底屈で主働"],
+  ["lp","足底筋","大腿骨外側上顆","踵骨隆起（アキレス腱内側縁）","脛骨神経","足関節の底屈補助・膝関節の屈曲補助","非常に細長い腱をもつ"],
+  ["lp","後脛骨筋","脛骨後面・腓骨後面・下腿骨間膜","舟状骨粗面・全楔状骨・立方骨・第2〜4中足骨底","脛骨神経","足関節の底屈・内反（回外）・内側縦アーチ維持","内果後方の足根管を通過"],
+  ["lp","長趾屈筋","脛骨後面（中央部）","第2〜5趾の末節骨底（足底側）","脛骨神経","第2〜5趾の屈曲・足関節底屈・内反","内果後方の足根管を通過"],
+  ["lp","長母趾屈筋","腓骨後面（遠位2/3）・下腿骨間膜","母趾の末節骨底（足底側）","脛骨神経","母趾の屈曲・足関節底屈・内反","載距突起の下（足根管最深部）を通過"]
+];
+
+/* ===== ジャンルⅢ: 主要靭帯 [部位, 靭帯名, 付着部, 緊張・制動作用, 補足] ===== */
+const LIG = [
+  ["sp","前縦靱帯","椎体・椎間円板の前面（後頭骨底〜仙骨前面）","脊柱の過伸展（後屈）で緊張し制動","後縦靱帯より幅が広く強靱"],
+  ["sp","後縦靱帯","椎体・椎間円板の後面（軸椎〜仙骨管）","脊柱の過屈曲（前屈）で緊張し制動","脊柱管の前壁を形成。骨化症（OPLL）あり"],
+  ["sp","黄色靱帯","上下の椎弓板の間","脊柱の過屈曲（前屈）で緊張し制動","弾性線維に富み黄色を呈する"],
+  ["sp","棘上靱帯・項靱帯","椎骨の棘突起先端（項靱帯は外後頭隆起〜C7）","脊柱の過屈曲（前屈）で緊張し制動","棘間靱帯とともに過度な前屈を抑える"],
+  ["sp","環椎横靱帯","環椎（C1）の外側塊内側面間","軸椎歯突起の後方偏位を制動","関節リウマチで緩むと環軸関節亜脱臼の原因"],
+  ["sp","鼠径靱帯","上前腸骨棘（ASIS）〜恥骨結節","鼠径管の下壁となり筋裂孔と血管裂孔を隔てる","外腹斜筋腱膜の下縁が肥厚・反転したもの"],
+  ["sp","仙結節靱帯・仙棘靱帯","仙骨外側縁〜坐骨結節（仙結節）／坐骨棘（仙棘）","仙骨の前傾（うなずき運動）を制動","大坐骨孔・小坐骨孔の境界を形成"],
+
+  ["shl","烏口肩峰靱帯","肩甲骨の烏口突起〜肩峰","上腕骨頭の上方偏位を制動（烏口肩峰アーチ）","下を棘上筋腱・肩峰下滑液包が通過"],
+  ["shl","烏口鎖骨靱帯（円錐・菱形）","烏口突起〜鎖骨下面外側部","鎖骨外端の上方偏位（肩甲骨の下垂）を制動","内側が円錐靱帯・外側が菱形靱帯"],
+  ["shl","烏口上腕靱帯","烏口突起基部〜上腕骨大結節（・小結節）","肩関節の外旋および下垂位での下方偏位を制動","関節包前上方を補強"],
+  ["shl","下関節上腕靱帯（IGHL）","関節窩縁前下部〜上腕骨解剖頸前下部","外転・外旋位での前方偏位（前方脱臼）を主制動","バンカート損傷と深く関係"],
+  ["shl","上肩甲横靱帯","肩甲骨上縁の肩甲切痕に張る","切痕を孔に変えて神経と血管を上下に分ける","下が肩甲上神経、上が肩甲上動脈"],
+
+  ["elhl","肘内側側副靱帯（前斜走線維）","上腕骨内側上顆〜尺骨鈎状突起内側","肘関節の外反ストレスをほぼ全可動域で主制動","野球肘内側型で最も損傷しやすい"],
+  ["elhl","肘外側側副靱帯","上腕骨外側上顆〜尺骨回外筋稜（外側尺側側副靱帯等）","肘関節の内反および後外側回旋不安定性を制動","単独損傷は外側型として比較的まれ"],
+  ["elhl","橈骨輪状靱帯","尺骨の橈骨切痕前縁〜後縁（橈骨頭を囲む）","橈骨頭の脱臼・逸脱を制動","小児の肘内障はこの靱帯からの橈骨頭亜脱臼"],
+  ["elhl","前腕骨間膜","橈骨骨間縁〜尺骨骨間縁（遠位内下方へ走行）","手部からの軸方向外力を橈骨から尺骨へ伝達","中央部が最も厚く強固"],
+  ["elhl","屈筋支帯（横手根靱帯）","豆状骨・有鈎骨鈎〜舟状骨結節・大菱形骨結節","手根管の天井を形成し屈筋腱の浮き上がりを制動","下を正中神経と9本の屈筋腱が通過"],
+  ["elhl","手指MP関節側副靱帯","中手骨頭側部〜基節骨底側部","MP関節屈曲位で緊張し側方動揺を制動（伸展で弛緩）","中手骨頸部骨折はMP90°屈曲位で整復"],
+
+  ["hipl","腸骨大腿靱帯（Y靱帯）","下前腸骨棘（AIIS）・寛骨臼上縁〜転子間線","股関節の伸展・外旋を制動（人体最強）","直立姿勢の維持に重要な前方補強靱帯"],
+  ["hipl","恥骨大腿靱帯","恥骨上枝・腸恥隆起〜転子間線下部","股関節の外転・伸展・外旋を制動","股関節の前下面を補強"],
+  ["hipl","坐骨大腿靱帯","寛骨臼後下部（坐骨）〜転子窩・大転子付近","股関節の内旋・伸展を制動","股関節の後面を螺旋状に覆う"],
+  ["hipl","大腿骨頭靱帯","寛骨臼切痕（横靱帯）〜大腿骨頭窩","力学制動は弱く内部に大腿骨頭への小血管を通す","関節包内に存在する"],
+
+  ["knl","前十字靱帯（ACL）","脛骨の前顆間区〜大腿骨外側顆の内側面","脛骨の前方引き出し・過伸展・内旋を制動","関節内・滑膜外靱帯。ラックマンテストで評価"],
+  ["knl","後十字靱帯（PCL）","脛骨の後顆間区〜大腿骨内側顆の外側面","脛骨の後方引き出しを制動","ACLより太く強靱。後方落ち込み徴候に注意"],
+  ["knl","膝内側側副靱帯（MCL）","大腿骨内側上顆〜脛骨内側顆・骨幹上部内側","膝関節の外反ストレスを制動（伸展位で緊張）","深層は内側半月と癒着"],
+  ["knl","膝外側側副靱帯（LCL）","大腿骨外側上顆〜腓骨頭","膝関節の内反ストレスを制動（伸展位で緊張）","外側半月とは癒着せず索状を呈する"],
+  ["knl","膝蓋靱帯","膝蓋骨尖（下端）〜脛骨粗面","膝屈曲時・大腿四頭筋収縮時に緊張","オスグッド・シュラッター病の牽引部位"],
+  ["knl","内側膝蓋大腿靱帯（MPFL）","大腿骨内側上顆付近〜膝蓋骨内側縁","膝伸展位付近で膝蓋骨の外側脱臼を制動","初回外側脱臼で高率に断裂"],
+
+  ["ankl","前距腓靱帯（ATFL）","外果前縁〜距骨頸外側","足関節の底屈・内反位で緊張（前方偏位も制動）","足関節外側靱帯で最多損傷部位"],
+  ["ankl","踵腓靱帯（CFL）","外果尖端〜踵骨外側面","足関節の中間位〜背屈位での内反を制動","ATFLに次いで損傷頻度が高い"],
+  ["ankl","後距腓靱帯（PTFL）","外果窩〜距骨後突起外側結節","足関節の背屈位で緊張し後方動揺を制動","外側靱帯で最も強靱・単独損傷はまれ"],
+  ["ankl","三角靱帯（内側側副靱帯）","内果〜舟状骨・距骨・踵骨（載距突起）","足関節の外反ストレスを強固に制動","脛舟・脛距前・脛踵・脛距後の4部構成"],
+  ["ankl","前下脛腓靱帯","脛骨遠位外側面（前結節）〜外果前縁","背屈位などで脛骨・腓骨の開大を制動","高位足関節捻挫で損傷"],
+  ["ankl","底側踵舟靱帯（スプリング靱帯）","踵骨の載距突起〜舟状骨底面","距骨頭を下方から支え内側縦アーチ低下を制動","破綻は扁平足の一因"],
+  ["ankl","リスフラン靱帯","内側楔状骨〜第2中足骨基部","第1・第2列間の離開を制動","リスフラン関節の安定の要（骨間靱帯）"]
+];
+
+/* ===== 神経選択肢プール ===== */
+const NERVES_G1 = [
+  "鎖骨下筋神経","内側胸筋神経（および外側胸筋神経）","長胸神経",
+  "副神経（および頸神経叢の筋枝）","肩甲背神経","腋窩神経","肩甲上神経",
+  "肩甲下神経","胸背神経","筋皮神経","橈骨神経","橈骨神経（深枝／後骨間神経）",
+  "橈骨神経（後骨間神経）","正中神経","正中神経（前骨間神経）","尺骨神経",
+  "尺骨神経（深枝）","尺骨神経（浅枝）",
+  "橈側半（第2・3指）:正中神経（前骨間神経）／尺側半（第4・5指）:尺骨神経",
+  "第1・2虫様筋:正中神経／第3・4虫様筋:尺骨神経",
+  "浅頭:正中神経／深頭:尺骨神経（深枝）"
+];
+const NERVES_G2 = [
+  "大腿神経","上殿神経","下殿神経","閉鎖神経",
+  "閉鎖神経（前部）＋坐骨神経・脛骨神経部（後部）",
+  "大腿神経（一部に閉鎖神経の二重支配）",
+  "長頭:脛骨神経／短頭:総腓骨神経",
+  "脛骨神経","仙骨神経叢の枝","深腓骨神経","浅腓骨神経","総腓骨神経"
+];
+
+/* ===== 作用グループ問題・国試トラップ問題・靭帯グループ問題 ===== */
+const EXTRA = [
+  // --- G1 作用グループ (16) ---
+  ["g1","作用グループ","肩甲帯","肩甲骨の「挙上」に働く筋の組合せで正しいのはどれか。",["僧帽筋上部・肩甲挙筋・菱形筋","前鋸筋・小胸筋・僧帽筋下部","大胸筋・広背筋・大円筋","棘上筋・棘下筋・小円筋"],0,"挙上は僧帽筋上部・肩甲挙筋・菱形筋。前鋸筋・小胸筋・僧帽筋下部は下制や外転・上方回旋などに関わる。"],
+  ["g1","作用グループ","肩甲帯","肩甲骨の「上方回旋」を行う主働筋の組合せはどれか。",["菱形筋と肩甲挙筋","小胸筋と肩甲挙筋","前鋸筋と僧帽筋（上部・下部）","広背筋と大円筋"],2,"上方回旋は前鋸筋＋僧帽筋（上部・下部）のフォースカップル。下方回旋は菱形筋・肩甲挙筋・小胸筋。"],
+  ["g1","作用グループ","肩甲帯","肩甲骨の「下方回旋」に関与する筋のグループに含まれないのはどれか。",["菱形筋","肩甲挙筋","小胸筋","前鋸筋"],3,"前鋸筋は僧帽筋上部・下部とともに「上方回旋」に働く。菱形筋・肩甲挙筋・小胸筋は下方回旋群。"],
+  ["g1","作用グループ","肩甲帯","肩甲骨の「内転（脊柱へ引き寄せる）」を主に行う筋の組合せはどれか。",["前鋸筋・小胸筋","僧帽筋中部・菱形筋","鎖骨下筋・小胸筋","三角筋後部・小円筋"],1,"肩甲骨内転の主役は僧帽筋中部と菱形筋。前鋸筋・小胸筋は外転（前方突出）。"],
+  ["g1","作用グループ","肩関節","肩関節の「外旋」を行う筋の組合せで正しいのはどれか。",["肩甲下筋・大胸筋","大円筋・広背筋","棘下筋・小円筋","棘上筋・烏口腕筋"],2,"肩関節外旋筋は棘下筋・小円筋（＋三角筋後部）。肩甲下筋・大胸筋・広背筋・大円筋は内旋筋。"],
+  ["g1","作用グループ","肩関節","肩関節の「内旋・伸展・内転」に共通して働く筋の組合せはどれか。",["棘上筋・三角筋中部","広背筋・大円筋","棘下筋・小円筋","上腕二頭筋・烏口腕筋"],1,"広背筋と大円筋はともに小結節稜に停止し、肩関節の伸展・内転・内旋の3作用が共通する。"],
+  ["g1","作用グループ","肩関節","肩関節の「外転」の主働筋の組合せで正しいのはどれか。",["棘上筋と三角筋","棘下筋と小円筋","肩甲下筋と大円筋","烏口腕筋と大胸筋"],0,"外転の初動〜補助を棘上筋、主力を三角筋（中部）が担う。"],
+  ["g1","作用グループ","肘・前腕","「前腕の回外」を行う筋の組合せで正しいのはどれか。",["円回内筋と方形回内筋","回外筋と上腕二頭筋","腕橈骨筋と肘筋","長掌筋と橈側手根屈筋"],1,"強力な回外筋は上腕二頭筋（特に肘屈曲位）と回外筋。腕橈骨筋は中間位へ戻す働き。"],
+  ["g1","作用グループ","肘・前腕","「肘関節の伸展」のみに働く筋群の組合せはどれか。",["上腕筋・腕橈骨筋","円回内筋・上腕二頭筋","上腕三頭筋・肘筋","烏口腕筋・回外筋"],2,"肘伸展筋は上腕三頭筋と肘筋（ともに橈骨神経支配）。"],
+  ["g1","作用グループ","手関節","手関節の「橈屈」に働く筋の組合せはどれか。",["尺側手根屈筋・尺側手根伸筋","橈側手根屈筋・長橈側手根伸筋・短橈側手根伸筋","長掌筋・浅指屈筋","総指伸筋・小指伸筋"],1,"橈側（親指側）を通る橈側手根屈筋・長/短橈側手根伸筋（＋長母指外転筋等）が橈屈筋。"],
+  ["g1","作用グループ","手関節","手関節の「尺屈」に働く筋の組合せはどれか。",["尺側手根屈筋と尺側手根伸筋","長橈側手根伸筋と長母指外転筋","橈側手根屈筋と長掌筋","示指伸筋と短母指伸筋"],0,"手関節尺側を走る尺側手根屈筋（掌屈＋尺屈）と尺側手根伸筋（背屈＋尺屈）が協調して尺屈を行う。"],
+  ["g1","作用グループ","手関節","手関節の「背屈（伸展）」に主として働く筋の組合せはどれか。",["長掌筋・橈側手根屈筋・尺側手根屈筋","長橈側手根伸筋・短橈側手根伸筋・尺側手根伸筋","円回内筋・方形回内筋・浅指屈筋","虫様筋・背側骨間筋・掌側骨間筋"],1,"手背側を通る長/短橈側手根伸筋・尺側手根伸筋が背屈の主働筋。"],
+  ["g1","作用グループ","手指","第2〜5指の「MP関節屈曲・PIPおよびDIP関節伸展（固有掌背位）」を行う筋群はどれか。",["浅指屈筋・深指屈筋","総指伸筋・示指伸筋","虫様筋・骨間筋","長母指屈筋・短母指屈筋"],2,"手内筋の虫様筋と骨間筋（掌側・背側）は指背腱膜に停止し、MP屈曲・IP伸展という特徴的な作用をもつ。"],
+  ["g1","作用グループ","手指","第2〜4指の「外転（中指から離す）」と「内転（中指へ寄せる）」の組み合わせで正しいのはどれか。",["外転:背側骨間筋 ／ 内転:掌側骨間筋","外転:掌側骨間筋 ／ 内転:背側骨間筋","外転:虫様筋 ／ 内転:浅指屈筋","外転:総指伸筋 ／ 内転:深指屈筋"],0,"DAB（Dorsal ABduct）＝背側は外転、PAD（Palmar ADduct）＝掌側は内転。"],
+  ["g1","作用グループ","手指","DIP関節（遠位指節間関節）を屈曲できる唯一の筋はどれか。",["浅指屈筋","深指屈筋","虫様筋","総指伸筋"],1,"浅指屈筋は中節骨底停止でPIPまで。末節骨底まで達する深指屈筋のみがDIP関節を屈曲できる。"],
+  ["g1","作用グループ","母指・小指","いわゆる「母指球筋」に分類される筋のうち、尺骨神経が支配する筋はどれか。",["短母指外転筋","母指対立筋","母指内転筋","短母指屈筋の浅頭"],2,"母指球筋のうち短母指外転筋・母指対立筋・短母指屈筋浅頭は正中神経。母指内転筋と短母指屈筋深頭は尺骨神経深枝。"],
+
+  // --- G1 国試トラップ (6) ---
+  ["g1","国試トラップ","構造","肩甲骨の「烏口突起」に付着する筋の組合せで正しいのはどれか。",["小胸筋・烏口腕筋・上腕二頭筋短頭","大胸筋・上腕二頭筋長頭・棘上筋","小円筋・大円筋・肩甲下筋","三角筋・僧帽筋・肩甲挙筋"],0,"烏口突起付着3筋＝小胸筋（停止）・烏口腕筋（起始）・上腕二頭筋短頭（起始）は超頻出。"],
+  ["g1","国試トラップ","構造","解剖学的嗅ぎたばこ入れ（タバチエール）の境界を構成しない筋はどれか。",["長母指伸筋","短母指伸筋","長母指外転筋","母指対立筋"],3,"タバチエールの尺側縁＝長母指伸筋、橈側縁＝短母指伸筋・長母指外転筋。底に舟状骨・大菱形骨。"],
+  ["g1","国試トラップ","神経","正中神経の枝である「前骨間神経」が支配する3筋の組合せはどれか。",["方形回内筋・長母指屈筋・深指屈筋（橈側半）","円回内筋・橈側手根屈筋・長掌筋","回外筋・短母指伸筋・長母指外転筋","短母指外転筋・母指対立筋・第1・2虫様筋"],0,"前骨間神経支配＝方形回内筋・長母指屈筋・深指屈筋橈側半（感覚枝を持たない純運動枝）。"],
+  ["g1","国試トラップ","構造","「小結節稜」に停止する筋の組合せで正しいのはどれか。",["大胸筋・棘上筋","広背筋・大円筋","棘下筋・小円筋","肩甲下筋・烏口腕筋"],1,"大胸筋は大結節稜、広背筋と大円筋は小結節稜、肩甲下筋は小結節に停止。"],
+  ["g1","国試トラップ","神経","手掌の筋のうち、尺骨神経「浅枝」によって支配される筋はどれか。",["短掌筋","母指内転筋","背側骨間筋","小指外転筋"],0,"短掌筋は小指球皮膚に付く皮筋で、尺骨神経浅枝が支配する唯一の筋。他の尺骨神経支配手内筋は深枝。"],
+  ["g1","国試トラップ","臨床","橈骨神経麻痺（上腕骨骨幹部骨折など）で生じる症状として適切なのはどれか。",["猿手","鷲手（鉤爪手）","下垂手","フローマン徴候"],2,"前腕伸筋群・手関節背屈筋群がすべて麻痺するため下垂手（drop hand）を呈する。猿手＝正中、鷲手＝尺骨。"],
+
+  // --- G2 作用グループ (14) ---
+  ["g2","作用グループ","股関節","股関節の「屈曲」に働く筋の組合せで正しいのはどれか。",["大臀筋・半膜様筋","腸腰筋・大腿直筋・縫工筋","中臀筋・小臀筋","梨状筋・大腿方形筋"],1,"股関節屈曲の主役は腸腰筋・大腿直筋・縫工筋・大腿筋膜張筋・恥骨筋など。"],
+  ["g2","作用グループ","股関節","股関節の「伸展」に主として働く筋の組合せはどれか。",["大臀筋・大腿二頭筋長頭・半腱様筋・半膜様筋","腸腰筋・薄筋・長内転筋","中臀筋・小臀筋・大腿筋膜張筋","短内転筋・恥骨筋・大腿直筋"],0,"股関節伸展は主に大臀筋とハムストリングス（大腿二頭筋長頭・半腱様筋・半膜様筋）。大内転筋後部も関与。"],
+  ["g2","作用グループ","股関節","股関節の「外転」の主働筋の組合せはどれか。",["長内転筋・短内転筋・大内転筋","中臀筋・小臀筋・大腿筋膜張筋","梨状筋・内閉鎖筋・外閉鎖筋","半腱様筋・半膜様筋・薄筋"],1,"外転の主役は上殿神経支配の3筋（中臀筋・小臀筋・大腿筋膜張筋）。"],
+  ["g2","作用グループ","股関節","股関節の「内転」を行う閉鎖神経支配の筋群に含まれないのはどれか。",["長内転筋","短内転筋","薄筋","縫工筋"],3,"縫工筋は大腿神経支配で股関節屈曲・外転・外旋に働く。"],
+  ["g2","作用グループ","股関節","「深層外旋六筋」の組合せとして誤っている筋を含むものはどれか。",["梨状筋・内閉鎖筋","上双子筋・下双子筋","大腿方形筋・外閉鎖筋","小臀筋・大腿筋膜張筋"],3,"深層外旋六筋＝梨状筋・内閉鎖筋・外閉鎖筋・上双子筋・下双子筋・大腿方形筋。小臀筋・大腿筋膜張筋は外転・内旋筋。"],
+  ["g2","作用グループ","膝関節","膝関節の「屈曲＋内旋」に働く筋の組合せで正しいのはどれか。",["大腿二頭筋・大腿筋膜張筋","半腱様筋・半膜様筋・薄筋・縫工筋","大腿直筋・前脛骨筋","ヒラメ筋・長腓骨筋"],1,"膝内側を通るハム内側（半腱様筋・半膜様筋）と薄筋・縫工筋が膝屈曲＋内旋。外側の大腿二頭筋は膝屈曲＋外旋。"],
+  ["g2","作用グループ","膝関節","「二関節筋」でない筋はどれか。",["大腿直筋","半腱様筋","腓腹筋","ヒラメ筋"],3,"ヒラメ筋は脛骨・腓骨から起こり踵骨隆起に付く単関節筋。大腿直筋（股・膝）、半腱様筋（股・膝）、腓腹筋（膝・足）は二関節筋。"],
+  ["g2","作用グループ","足関節","足関節の「背屈」に働く筋の組合せで正しいのはどれか。",["前脛骨筋・長母趾伸筋・長趾伸筋・第三腓骨筋","長腓骨筋・短腓骨筋・ヒラメ筋","腓腹筋・ヒラメ筋・足底筋","後脛骨筋・長趾屈筋・長母趾屈筋"],0,"下腿前面の深腓骨神経支配4筋（前脛骨筋・長母趾伸筋・長趾伸筋・第三腓骨筋）が足関節背屈筋群。"],
+  ["g2","作用グループ","足関節","足関節の「底屈」を行う筋群のうち、浅腓骨神経に支配される組合せはどれか。",["腓腹筋・ヒラメ筋","長腓骨筋・短腓骨筋","後脛骨筋・長趾屈筋","前脛骨筋・第三腓骨筋"],1,"下腿外側の長・短腓骨筋は浅腓骨神経支配で「底屈・外反」に働く。下腿後面の筋はすべて脛骨神経支配。"],
+  ["g2","作用グループ","足関節","足部の「内反（回外）」に働く筋の組合せで正しいのはどれか。",["長腓骨筋・短腓骨筋・第三腓骨筋","前脛骨筋・後脛骨筋・長母趾屈筋・長趾屈筋","長趾伸筋・第三腓骨筋・短腓骨筋","腓腹筋・ヒラメ筋・足底筋"],1,"足部の内側を通る前脛骨筋・後脛骨筋・長母趾屈筋・長趾屈筋（＋長母趾伸筋）が内反筋。"],
+  ["g2","作用グループ","足関節","足部の「外反（回内）」に働く筋の組合せで正しいのはどれか。",["前脛骨筋・後脛骨筋","長腓骨筋・短腓骨筋・第三腓骨筋・長趾伸筋","長母趾屈筋・長趾屈筋","長母趾伸筋・後脛骨筋"],1,"外側を通る3腓骨筋（長・短・第三）と長趾伸筋が外反（回内）に働く。"],
+  ["g2","作用グループ","足部","「足関節背屈＋外反」の組み合わせの作用をもつ筋はどれか。",["前脛骨筋","第三腓骨筋","長腓骨筋","後脛骨筋"],1,"前脛骨筋＝背屈・内反、長/短腓骨筋＝底屈・外反、後脛骨筋＝底屈・内反。第三腓骨筋・長趾伸筋は背屈・外反。"],
+  ["g2","作用グループ","足部","足部の「内側縦アーチ」を動的に強く支持する筋はどれか。",["後脛骨筋","第三腓骨筋","短腓骨筋","長趾伸筋"],0,"後脛骨筋は舟状骨粗面などに停止し内側縦アーチ（＋足底腱膜・スプリング靱帯）を支持。長腓骨筋は横アーチ支持。"],
+  ["g2","作用グループ","下腿","内果後方の「足根管」を通過する3筋の組合せで正しいのはどれか。",["長母趾屈筋・長趾屈筋・後脛骨筋","長腓骨筋・短腓骨筋・第三腓骨筋","前脛骨筋・長母趾伸筋・長趾伸筋","腓腹筋・ヒラメ筋・足底筋"],0,"内果後方の足根管は前（内）から「後脛骨筋→長趾屈筋→（動脈・神経）→長母趾屈筋」の順で通過。"],
+
+  // --- G2 国試トラップ (4) ---
+  ["g2","国試トラップ","構造","「鵞足（がそく）」を構成する3筋の組合せで正しいのはどれか。",["縫工筋・薄筋・半腱様筋","縫工筋・薄筋・半膜様筋","長内転筋・短内転筋・大内転筋","大腿直筋・中間広筋・半腱様筋"],0,"鵞足は前から「縫工筋（大腿神経）・薄筋（閉鎖神経）・半腱様筋（脛骨神経）」と3つの支配神経がすべて異なる超頻出項目。"],
+  ["g2","国試トラップ","神経","深層外旋六筋のうち、仙骨神経叢の枝ではなく「閉鎖神経」が支配するのはどれか。",["梨状筋","内閉鎖筋","外閉鎖筋","大腿方形筋"],2,"外閉鎖筋のみ閉鎖神経支配。他の5筋（梨状筋・内閉鎖筋・上下双子筋・大腿方形筋）は仙骨神経叢の枝。"],
+  ["g2","国試トラップ","神経","大腿骨の筋で「二重神経支配」を特徴とする代表的な組合せはどれか。",["大内転筋と大腿二頭筋（および恥骨筋）","中臀筋と小臀筋","縫工筋と薄筋","前脛骨筋と第三腓骨筋"],0,"大内転筋（閉鎖＋坐骨/脛骨）、大腿二頭筋（長頭:脛骨／短頭:総腓骨）、恥骨筋（大腿＋閉鎖）が定番。"],
+  ["g2","国試トラップ","神経","「下垂足（足関節背屈障害・内反も低下）」をきたすのはどの神経の麻痺か。",["脛骨神経","浅腓骨神経","深腓骨神経","閉鎖神経"],2,"下腿前面の背屈筋群（前脛骨筋など）は深腓骨神経支配。浅腓骨神経麻痺は主に外反障害。"],
+
+  // --- G3 靭帯グループ (10) ---
+  ["g3","作用グループ","脊柱","脊柱の「過屈曲（前屈）」を制動する靱帯の組合せで正しいのはどれか。",["後縦靱帯・黄色靱帯・棘間/棘上靱帯","前縦靱帯・項筋群","腸骨大腿靱帯・恥骨大腿靱帯","烏口肩峰靱帯・肩鎖靱帯"],0,"椎体前面の前縦靱帯のみ過伸展制動。椎体後面・後方の後縦靱帯・黄色靱帯・棘間・棘上靱帯はすべて過屈曲制動。"],
+  ["g3","作用グループ","肩関節","「肩関節脱臼や肩鎖関節脱臼」に関連する靱帯の組合せで正しいのはどれか。",["下関節上腕靱帯・烏口鎖骨靱帯・烏口肩峰靱帯","前十字靱帯・後十字靱帯","腸骨大腿靱帯・坐骨大腿靱帯","三角靱帯・前距腓靱帯"],0,"烏口鎖骨靱帯（円錐・菱形）は肩鎖関節、下関節上腕靱帯は肩関節前方安定性に不可欠。"],
+  ["g3","作用グループ","股関節","股関節の「伸展・外旋」ではなく「内旋・伸展」を制動する後方補強靱帯はどれか。",["腸骨大腿靱帯","恥骨大腿靱帯","坐骨大腿靱帯","鼠径靱帯"],2,"腸骨大腿靱帯＝伸展・外旋、恥骨大腿靱帯＝外転・伸展・外旋、坐骨大腿靱帯＝内旋・伸展を制動。"],
+  ["g3","作用グループ","膝関節","膝関節の靱帯のうち、「関節半月（内側半月）」と強く癒着しているのはどれか。",["前十字靱帯","後十字靱帯","内側側副靱帯（深層）","外側側副靱帯"],2,"MCL深層は内側半月と癒着しているため複合損傷（不幸の三徴候）を起こしやすい。LCLは外側半月と非癒着。"],
+  ["g3","作用グループ","膝関節","「膝伸展位で緊張する」膝関節靱帯の組合せで正しいのはどれか。",["内側側副靱帯と外側側副靱帯","前距腓靱帯と後距腓靱帯","MP関節側副靱帯とIP関節側副靱帯","輪状靱帯と骨間膜"],0,"膝のMCL・LCLはともに伸展位で緊張して側方動揺を防ぎ、屈曲位ではやや弛緩する。"],
+  ["g3","作用グループ","足関節","足関節の「外側側副靱帯（3本）」に含まれる正しい組合せはどれか。",["前距腓靱帯・踵腓靱帯・後距腓靱帯","脛舟部・脛踵部・脛距後部","前下脛腓靱帯・後下脛腓靱帯・骨間靱帯","底側踵舟靱帯・長足底靱帯・リスフラン靱帯"],0,"外側側副靱帯はATFL・CFL・PTFLの3本。脛舟・脛踵・脛距前・脛距後は内側側副靱帯（三角靱帯）。"],
+  ["g3","作用グループ","足関節","足関節外側靱帯の「最も損傷しやすい順（損傷頻度順）」で正しいのはどれか。",["後距腓靱帯 → 踵腓靱帯 → 前距腓靱帯","踵腓靱帯 → 後距腓靱帯 → 前距腓靱帯","前距腓靱帯 → 踵腓靱帯 → 後距腓靱帯","前下脛腓靱帯 → 前距腓靱帯 → 三角靱帯"],2,"底屈・内反強制が多いため前距腓靱帯が最多、次に踵腓靱帯、後距腓靱帯は最も強靱で単独損傷はまれ。"],
+  ["g3","作用グループ","足部","足の「内側縦アーチ」の維持に直接関与する靱帯・腱膜の組合せはどれか。",["底側踵舟靱帯（スプリング靱帯）・足底腱膜","長足底靱帯・短足底靱帯のみ","前下脛腓靱帯・後下脛腓靱帯","リスフラン靱帯・二分靱帯のみ"],0,"内側縦アーチは底側踵舟靱帯と足底腱膜（＋後脛骨筋腱）が主要支持機構。長・短足底靱帯は外側縦アーチに関与。"],
+  ["g3","作用グループ","上肢","「上肩甲横靱帯」に対する肩甲上神経と肩甲上動脈の位置関係で正しいのはどれか。",["神経も動脈も靱帯の上を通る","神経は靱帯の下、動脈は靱帯の上を通る","神経は靱帯の上、動脈は靱帯の下を通る","神経も動脈も靱帯の下を通る"],1,"肩甲切痕に張る上肩甲横靱帯の「下」を肩甲上神経、「上」を肩甲上動脈が通る。国試超頻出。"],
+  ["g3","作用グループ","手指","手指のMP関節側副靱帯が「緊張する肢位」と「中手骨頸部骨折の整復肢位」の組合せはどれか。",["伸展位で緊張 ／ 伸展位で整復","屈曲位で緊張 ／ MP90°屈曲位で整復","伸展位で緊張 ／ MP90°屈曲位で整復","屈曲位で緊張 ／ 伸展位で整復"],1,"MP関節側副靱帯は中手骨頭の形状により屈曲位で緊張・伸展位で弛緩するため、整復はMP約90°屈曲位で行う。"]
+];
+
+/* ===== 状態・ストレージ ===== */
+const GENRE_NAME = {g1:"Ⅰ 上肢の筋", g2:"Ⅱ 下肢・体幹の筋", g3:"Ⅲ 靭帯"};
+const STORE_KEY = "jusei_quiz_state_v1";
+const CUSTOM_KEY = "jusei_quiz_custom_v1";
+
+let state = loadJSON(STORE_KEY, {wrongIds:[], answered:0, correct:0, theme:"light"});
+let customQs = loadJSON(CUSTOM_KEY, []);
+let ALL_QS = [];
+
+function loadJSON(k, fb){
+  try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; }
+}
+function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function saveCustom(){ try{ localStorage.setItem(CUSTOM_KEY, JSON.stringify(customQs)); }catch(e){} }
+
+/* ===== 決定論的シャッフル & 問題生成 ===== */
+function hash(s){
+  let h = 2166136261;
+  for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h>>>0);
+}
+function seededPick(arr, n, seed){
+  const a = arr.slice();
+  let s = seed>>>0;
+  const rnd = ()=>{ s = (Math.imul(s, 1664525) + 1013904223)>>>0; return s/4294967296; };
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(rnd()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a.slice(0,n);
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function buildMuscleQuestions(list, gKey, nervePool){
+  const out = [];
+  list.forEach((m, idx)=>{
+    const [sub, name, ori, ins, nrv, act, note] = m;
+    const ansOI = `起始：${ori} ／ 停止：${ins}`;
+    const sameSub = list.filter((x,i)=> i!==idx && x[0]===sub && (`起始：${x[2]} ／ 停止：${x[3]}` !== ansOI));
+    const other = list.filter((x,i)=> i!==idx && (`起始：${x[2]} ／ 停止：${x[3]}` !== ansOI));
+    const poolOI = sameSub.length>=3 ? sameSub : other;
+    const picksOI = seededPick(poolOI, 3, hash(gKey+"oi"+name));
+    const oiOpts = [ansOI, ...picksOI.map(p=>`起始：${p[2]} ／ 停止：${p[3]}`)];
+    const oiExp =
+      `【${name}】\n・起始：${ori}\n・停止：${ins}\n・作用：${act}\n・ポイント：${note}\n\n` +
+      picksOI.map((p,i)=>`×「${p[2]} → ${p[3]}」は ${p[1]} の起始・停止`).join("\n");
+    out.push({id:`${gKey}-o-${idx}`, g:gKey, c:"起始・停止", q:`${name}の起始・停止の組合せで正しいのはどれか。`, o:oiOpts, a:0, e:oiExp});
+
+    // 支配神経1問
+    const nPool = nervePool.filter(n=>n!==nrv);
+    const picksN = seededPick(nPool, 3, hash(gKey+"nv"+name));
+    const nOpts = [nrv, ...picksN];
+    const nExp =
+      `【${name}】の支配神経は「${nrv}」。\n・起始：${ori}\n・停止：${ins}\n・作用：${act}\n・ポイント：${note}`;
+    out.push({id:`${gKey}-n-${idx}`, g:gKey, c:"支配神経", q:`${name}の支配神経として正しいのはどれか。`, o:nOpts, a:0, e:nExp});
+  });
+  return out;
+}
+
+function buildLigQuestions(){
+  const out = [];
+  LIG.forEach((l, idx)=>{
+    const [sub, name, att, ten, note] = l;
+    const sameSub = LIG.filter((x,i)=> i!==idx && x[0]===sub && x[2]!==att);
+    const other = LIG.filter((x,i)=> i!==idx && x[2]!==att);
+    const picksA = seededPick(sameSub.length>=3?sameSub:other, 3, hash("ligA"+name));
+    const aOpts = [att, ...picksA.map(p=>p[2])];
+    const aExp =
+      `【${name}】\n・付着部：${att}\n・緊張・機能：${ten}\n・ポイント：${note}\n\n` +
+      picksA.map(p=>`×「${p[2]}」は ${p[1]}`).join("\n");
+    out.push({id:`g3-a-${idx}`, g:"g3", c:"起始・停止", q:`「${name}」の付着部として正しいのはどれか。`, o:aOpts, a:0, e:aExp});
+
+    const sameSubT = LIG.filter((x,i)=> i!==idx && x[0]===sub && x[3]!==ten);
+    const otherT = LIG.filter((x,i)=> i!==idx && x[3]!==ten);
+    const picksT = seededPick(sameSubT.length>=3?sameSubT:otherT, 3, hash("ligT"+name));
+    const tOpts = [ten, ...picksT.map(p=>p[3])];
+    const tExp =
+      `【${name}】\n・緊張・機能：${ten}\n・付着部：${att}\n・ポイント：${note}\n\n` +
+      picksT.map(p=>`×「${p[3]}」は ${p[1]}`).join("\n");
+    out.push({id:`g3-t-${idx}`, g:"g3", c:"作用グループ", q:`「${name}」が緊張・制動する方向や主な機能として正しいのはどれか。`, o:tOpts, a:0, e:tExp});
+  });
+  return out;
+}
+
+function rebuildAll(){
+  const base = [
+    ...buildMuscleQuestions(M1, "g1", NERVES_G1),
+    ...buildMuscleQuestions(M2, "g2", NERVES_G2),
+    ...buildLigQuestions(),
+    ...EXTRA.map((x,i)=>({id:`ex-${i}`, g:x[0], c:x[1], q:x[3], o:x[4].slice(), a:x[5], e:x[6]}))
+  ];
+  const cust = customQs.map((x,i)=>({...x, id: x.id || `cu-${i}`}));
+  ALL_QS = [...base, ...cust];
+}
+
+/* ===== UI制御 ===== */
+let selG = "all", selC = "all";
+let session = {qs:[], idx:0, score:0, misses:[], isReview:false, lastFilter:{g:"all",c:"all"}};
+let maskOn = false;
+
+function $(id){ return document.getElementById(id); }
+
+function applyTheme(){
+  document.documentElement.setAttribute("data-theme", state.theme==="dark"?"dark":"light");
+  $("themeBtn").textContent = state.theme==="dark" ? "ライト" : "ダーク";
+}
+$("themeBtn").onclick = ()=>{
+  state.theme = state.theme==="dark" ? "light" : "dark";
+  saveState(); applyTheme();
+};
+
+function switchTab(name){
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active", b.dataset.tab===name));
+  ["home","quiz","ref","manage"].forEach(t=>$("tab-"+t).classList.toggle("hidden", t!==name));
+  if(name==="home") updateHomeStats();
+  if(name==="ref") renderRef();
+  if(name==="manage") renderCustomList();
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+
+function getFiltered(g, c){
+  return ALL_QS.filter(q=> (g==="all"||q.g===g) && (c==="all"||q.c===c));
+}
+
+function updateHomeStats(){
+  $("st-total").textContent = ALL_QS.length;
+  $("st-answered").textContent = state.answered;
+  $("st-acc").textContent = state.answered ? Math.round(state.correct/state.answered*100)+"%" : "-";
+  const validWrong = state.wrongIds.filter(id=>ALL_QS.some(q=>q.id===id));
+  if(validWrong.length !== state.wrongIds.length){ state.wrongIds = validWrong; saveState(); }
+  $("st-wrong").textContent = validWrong.length;
+  $("reviewBtn").textContent = `誤答だけ復習 (${validWrong.length})`;
+  $("reviewBtn").disabled = validWrong.length===0;
+
+  const matched = getFiltered(selG, selC);
+  $("matchInfo").textContent = `現在の条件に一致する問題数：${matched.length} 問`;
+  $("startBtn").disabled = matched.length===0;
+}
+
+$("genreChips").onclick = e=>{
+  const b = e.target.closest(".chip"); if(!b) return;
+  selG = b.dataset.g;
+  document.querySelectorAll("#genreChips .chip").forEach(c=>c.classList.toggle("sel", c===b));
+  updateHomeStats();
+};
+$("catChips").onclick = e=>{
+  const b = e.target.closest(".chip"); if(!b) return;
+  selC = b.dataset.c;
+  document.querySelectorAll("#catChips .chip").forEach(c=>c.classList.toggle("sel", c===b));
+  updateHomeStats();
+};
+
+function startQuiz(list, isReview){
+  if(!list.length) return;
+  const doShuffle = $("optShuffle").checked;
+  let pool = doShuffle ? shuffle(list) : list.slice();
+  if(!isReview){
+    const cntVal = $("qCount").value;
+    if(cntVal!=="all") pool = pool.slice(0, parseInt(cntVal,10));
+  }
+  session = {qs:pool, idx:0, score:0, misses:[], isReview};
+  $("quizBody").classList.remove("hidden");
+  $("resultBody").classList.add("hidden");
+  $("qModeBadge").classList.toggle("hidden", !isReview);
+  switchTab("quiz");
+  renderQuestion();
+}
+
+$("startBtn").onclick = ()=> startQuiz(getFiltered(selG, selC), false);
+$("reviewBtn").onclick = ()=>{
+  const wl = ALL_QS.filter(q=>state.wrongIds.includes(q.id));
+  startQuiz(wl, true);
+};
+
+let curAnsIdx = -1, answeredThis = false;
+
+function renderQuestion(){
+  const q = session.qs[session.idx];
+  answeredThis = false;
+  $("qGenre").textContent = GENRE_NAME[q.g] || q.g;
+  $("qCat").textContent = q.c;
+  $("qCounter").textContent = `${session.idx+1} / ${session.qs.length}`;
+  $("progFill").style.width = `${(session.idx/session.qs.length)*100}%`;
+  $("qText").textContent = q.q;
+  $("expBox").classList.add("hidden");
+  $("nextBtn").disabled = true;
+  $("nextBtn").textContent = (session.idx+1===session.qs.length) ? "結果を見る" : "次の問題へ →";
+
+  const indexed = q.o.map((txt, i)=>({txt, ok:i===q.a}));
+  const disp = $("optShuffle").checked ? shuffle(indexed) : indexed;
+  curAnsIdx = disp.findIndex(x=>x.ok);
+
+  const wrap = $("optsWrap");
+  wrap.innerHTML = "";
+  disp.forEach((item, i)=>{
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    const num = document.createElement("span");
+    num.className = "num"; num.textContent = i+1;
+    const t = document.createElement("span");
+    t.textContent = item.txt;
+    btn.appendChild(num); btn.appendChild(t);
+    btn.onclick = ()=> selectAnswer(i, btn, wrap, q, disp);
+    wrap.appendChild(btn);
+  });
+}
+
+function selectAnswer(i, btn, wrap, q, disp){
+  if(answeredThis) return;
+  answeredThis = true;
+  const ok = (i === curAnsIdx);
+  const btns = wrap.querySelectorAll(".opt");
+  btns.forEach((b, idx)=>{
+    b.disabled = true;
+    if(idx===curAnsIdx) b.classList.add("correct");
+  });
+  state.answered++;
+  if(ok){
+    state.correct++;
+    session.score++;
+    if(session.isReview && $("optClearOnOk").checked){
+      state.wrongIds = state.wrongIds.filter(id=>id!==q.id);
+    }
+  } else {
+    btn.classList.add("wrong");
+    session.misses.push({q, chosen: disp[i].txt, correct: disp[curAnsIdx].txt});
+    if(!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
+  }
+  saveState();
+
+  const exp = $("expBox");
+  exp.className = "exp " + (ok ? "ok" : "ng");
+  exp.innerHTML = "";
+  const st = document.createElement("strong");
+  st.textContent = ok ? "○ 正解！" : `× 不正解（正解：${curAnsIdx+1}. ${disp[curAnsIdx].txt}）`;
+  const body = document.createElement("div");
+  body.textContent = q.e || "";
+  exp.appendChild(st); exp.appendChild(body);
+  exp.classList.remove("hidden");
+  $("nextBtn").disabled = false;
+}
+
+$("nextBtn").onclick = ()=>{
+  if(session.idx+1 < session.qs.length){
+    session.idx++; renderQuestion();
+    window.scrollTo({top:0, behavior:"smooth"});
+  } else {
+    showResult();
+  }
+};
+$("quitBtn").onclick = ()=> switchTab("home");
+
+function showResult(){
+  $("quizBody").classList.add("hidden");
+  $("resultBody").classList.remove("hidden");
+  const total = session.qs.length;
+  const pct = Math.round(session.score/total*100);
+  $("resPct").textContent = `${pct}%`;
+  $("resDetail").textContent = `${total}問中 ${session.score}問正解（誤答 ${session.misses.length}問）`;
+  $("resSub").textContent = pct>=80 ? "合格ライン超え！素晴らしい仕上がりです" : pct>=60 ? "あと一歩！誤答を潰して確実にしましょう" : "まずは誤答リストの復習から繰り返しましょう";
+  $("retryMissBtn").disabled = session.misses.length===0;
+
+  const ml = $("missList");
+  ml.innerHTML = "";
+  if(!session.misses.length){
+    const p = document.createElement("p");
+    p.className = "sub"; p.textContent = "全問正解！今回の誤答はありません。";
+    ml.appendChild(p);
+  } else {
+    session.misses.forEach((m, i)=>{
+      const div = document.createElement("div");
+      div.className = "miss-item";
+      const qEl = document.createElement("div");
+      qEl.style.fontWeight = "700"; qEl.textContent = `${i+1}. ${m.q.q}`;
+      const cEl = document.createElement("div");
+      cEl.style.color = "var(--ok)"; cEl.textContent = `正解：${m.correct}`;
+      const wEl = document.createElement("div");
+      wEl.style.color = "var(--ng)"; wEl.textContent = `あなたの回答：${m.chosen}`;
+      div.appendChild(qEl); div.appendChild(cEl); div.appendChild(wEl);
+      ml.appendChild(div);
+    });
+  }
+  updateHomeStats();
+}
+
+$("retryBtn").onclick = ()=> startQuiz(session.qs, session.isReview);
+$("retryMissBtn").onclick = ()=> startQuiz(session.misses.map(m=>m.q), true);
+$("backHomeBtn").onclick = ()=> switchTab("home");
+
+document.addEventListener("keydown", e=>{
+  if($("tab-quiz").classList.contains("hidden") || $("quizBody").classList.contains("hidden")) return;
+  if(["1","2","3","4"].includes(e.key) && !answeredThis){
+    const idx = parseInt(e.key,10)-1;
+    const btns = $("optsWrap").querySelectorAll(".opt");
+    if(btns[idx]) btns[idx].click();
+  } else if(e.key==="Enter" && answeredThis){
+    $("nextBtn").click();
+  }
+});
+
+/* ===== 暗記一覧（赤シート） ===== */
+function makeLine(label, val){
+  const span = document.createElement("span");
+  const lb = document.createElement("span");
+  lb.style.color = "var(--muted)"; lb.textContent = label + "：";
+  const v = document.createElement("span");
+  v.textContent = val;
+  if(maskOn){
+    v.className = "mask";
+    v.onclick = ()=> v.classList.toggle("show");
+  }
+  span.appendChild(lb); span.appendChild(v);
+  return span;
+}
+
+function renderRef(){
+  const g = $("refGenre").value;
+  const kw = $("refSearch").value.trim().toLowerCase();
+  const box = $("refList");
+  box.innerHTML = "";
+  const items = g==="g1" ? M1 : g==="g2" ? M2 : LIG;
+  let shown = 0;
+  items.forEach(it=>{
+    if(kw && !it.join(" ").toLowerCase().includes(kw)) return;
+    shown++;
+    const div = document.createElement("div");
+    div.className = "ref-item";
+    const title = document.createElement("b");
+    title.textContent = g==="g3" ? it[1] : it[1];
+    div.appendChild(title);
+    const body = document.createElement("div");
+    body.style.marginTop = "3px";
+    if(g==="g3"){
+      body.appendChild(makeLine("付着部", it[2])); body.appendChild(document.createElement("br"));
+      body.appendChild(makeLine("緊張・機能", it[3])); body.appendChild(document.createElement("br"));
+      body.appendChild(makeLine("ポイント", it[4]));
+    } else {
+      body.appendChild(makeLine("起始", it[2])); body.appendChild(document.createElement("br"));
+      body.appendChild(makeLine("停止", it[3])); body.appendChild(document.createElement("br"));
+      body.appendChild(makeLine("支配神経", it[4])); body.appendChild(document.createElement("br"));
+      body.appendChild(makeLine("作用", it[5]));
+    }
+    div.appendChild(body);
+    box.appendChild(div);
+  });
+  if(!shown){
+    const p = document.createElement("p");
+    p.className = "sub"; p.textContent = "一致する項目がありません。";
+    box.appendChild(p);
+  }
+}
+$("refGenre").onchange = renderRef;
+$("refSearch").oninput = renderRef;
+$("maskToggle").onclick = ()=>{
+  maskOn = !maskOn;
+  $("maskToggle").textContent = "解答を隠す: " + (maskOn?"ON":"OFF");
+  renderRef();
+};
+
+/* ===== 問題追加・管理 ===== */
+function showMsg(el, txt, ok){
+  el.textContent = txt; el.className = "msg " + (ok?"ok":"ng");
+}
+
+$("addOneBtn").onclick = ()=>{
+  const q = $("addQ").value.trim();
+  const o = [0,1,2,3].map(i=>$("addO"+i).value.trim());
+  const a = parseInt($("addA").value, 10);
+  const e = $("addE").value.trim();
+  if(!q || o.some(x=>!x)) return showMsg($("addMsg"), "問題文と4つの選択肢をすべて入力してください。", false);
+  customQs.push({id:"cu-"+Date.now(), g:$("addG").value, c:$("addC").value, q, o, a, e});
+  saveCustom(); rebuildAll(); updateHomeStats(); renderCustomList();
+  $("addQ").value=""; [0,1,2,3].forEach(i=>$("addO"+i).value=""); $("addE").value="";
+  showMsg($("addMsg"), "問題を追加しました！ホームの収録問題数に反映されています。", true);
+};
+
+$("bulkAddBtn").onclick = ()=>{
+  try{
+    const arr = JSON.parse($("bulkJson").value);
+    if(!Array.isArray(arr)) throw new Error("配列形式（[...]）にしてください。");
+    let added = 0;
+    arr.forEach((x, idx)=>{
+      if(x && x.g && x.q && Array.isArray(x.o) && x.o.length===4 && typeof x.a==="number"){
+        customQs.push({
+          id: "cu-"+Date.now()+"-"+idx,
+          g: ["g1","g2","g3"].includes(x.g)?x.g:"g1",
+          c: x.c || "作用グループ",
+          q: String(x.q), o: x.o.map(String), a: Math.max(0,Math.min(3,x.a)), e: String(x.e||"")
+        });
+        added++;
+      }
+    });
+    if(!added) throw new Error("有効な問題が見つかりませんでした（g, q, o[4], a が必須）。");
+    saveCustom(); rebuildAll(); updateHomeStats(); renderCustomList();
+    $("bulkJson").value = "";
+    showMsg($("bulkMsg"), `${added} 問を一括追加しました！`, true);
+  }catch(err){
+    showMsg($("bulkMsg"), "読み込みエラー：" + err.message, false);
+  }
+};
+
+$("exportBtn").onclick = ()=>{
+  const txt = JSON.stringify(customQs, null, 2);
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(txt).then(
+      ()=>showMsg($("bulkMsg"), `カスタム問題 ${customQs.length}問のJSONをクリップボードにコピーしました。`, true),
+      ()=>{ $("bulkJson").value = txt; showMsg($("bulkMsg"), "下の入力欄にJSONを出力しました。", true); }
+    );
+  } else {
+    $("bulkJson").value = txt;
+    showMsg($("bulkMsg"), "下の入力欄にJSONを出力しました。", true);
+  }
+};
+
+$("resetStatsBtn").onclick = ()=>{
+  if(!confirm("累計解答数・正答率・誤答リストをすべてリセットしますか？")) return;
+  state.answered = 0; state.correct = 0; state.wrongIds = [];
+  saveState(); updateHomeStats();
+  showMsg($("bulkMsg"), "成績と誤答リストをリセットしました。", true);
+};
+
+function renderCustomList(){
+  $("customCnt").textContent = customQs.length;
+  const el = $("customList");
+  el.innerHTML = "";
+  if(!customQs.length){ el.textContent = "まだ追加された問題はありません。"; return; }
+  customQs.forEach((x, idx)=>{
+    const row = document.createElement("div");
+    row.className = "ref-item";
+    row.style.display = "flex"; row.style.justifyContent = "space-between"; row.style.gap = "10px"; row.style.alignItems = "center";
+    const info = document.createElement("div");
+    info.textContent = `[${GENRE_NAME[x.g]||x.g} / ${x.c}] ${x.q}`;
+    const del = document.createElement("button");
+    del.className = "icon-btn"; del.style.color = "var(--ng)"; del.textContent = "削除";
+    del.onclick = ()=>{
+      customQs.splice(idx,1);
+      saveCustom(); rebuildAll(); updateHomeStats(); renderCustomList();
+    };
+    row.appendChild(info); row.appendChild(del);
+    el.appendChild(row);
+  });
+}
+
+/* ===== 起動 ===== */
+applyTheme();
+rebuildAll();
+updateHomeStats();
+</script>
+</body>
+</html>
